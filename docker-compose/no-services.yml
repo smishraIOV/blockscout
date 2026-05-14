@@ -53,6 +53,9 @@ services:
       service: frontend
     environment:
       NEXT_PUBLIC_STATS_API_HOST:
+      # Browser-facing host for API + app (include port if PROXY_HOST_PORT is not 80). See rsk-notes §8.4.
+      NEXT_PUBLIC_API_HOST: ${NEXT_PUBLIC_API_HOST:-localhost}
+      NEXT_PUBLIC_APP_HOST: ${NEXT_PUBLIC_APP_HOST:-localhost}
 
   proxy:
     depends_on:
