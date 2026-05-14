@@ -34,14 +34,18 @@ services:
         DISABLE_WEBAPP: "false"
         API_V1_WRITE_METHODS_DISABLED: "false"
         ADMIN_PANEL_ENABLED: ""
-        RELEASE_VERSION: 9.0.2
+        RELEASE_VERSION: 11.0.3
+        CHAIN_TYPE: 'optimism'
     links:
       - db:database
     environment:
+        ETHEREUM_JSONRPC_VARIANT: 'geth'
         ETHEREUM_JSONRPC_HTTP_URL: http://host.docker.internal:8545/
         ETHEREUM_JSONRPC_TRACE_URL: http://host.docker.internal:8545/
         ETHEREUM_JSONRPC_WS_URL: ws://host.docker.internal:8545/
-        CHAIN_ID: '1337'
+        CHAIN_ID: '200133'
+        # OP devnet L2 often has no debug_*; avoids noisy -32601 on internal tx fetcher.
+        INDEXER_DISABLE_INTERNAL_TRANSACTIONS_FETCHER: 'true'
 
   frontend:
     depends_on:
@@ -51,6 +55,12 @@ services:
       service: frontend
     environment:
       NEXT_PUBLIC_STATS_API_HOST:
+      NEXT_PUBLIC_API_HOST: ${NEXT_PUBLIC_API_HOST:-localhost}
+      NEXT_PUBLIC_APP_HOST: ${NEXT_PUBLIC_APP_HOST:-localhost}
+      NEXT_PUBLIC_NETWORK_ID: '200133'
+      NEXT_PUBLIC_NETWORK_NAME: 'OP L2 dev'
+      NEXT_PUBLIC_NETWORK_SHORT_NAME: 'OP L2'
+      NEXT_PUBLIC_NETWORK_RPC_URL: http://host.docker.internal:8545/
 
   proxy:
     depends_on:

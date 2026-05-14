@@ -6,6 +6,8 @@ services:
     pull_policy: always
     platform: linux/amd64
     restart: always
-    container_name: 'frontend'
+    container_name: frontend${STACK_SUFFIX}
+    ports:
+      - "${FRONTEND_HOST_PORT:-3000}:3000"
     env_file:
       -  ../envs/common-frontend.env
